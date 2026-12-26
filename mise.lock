@@ -2,6 +2,23 @@
 
 lockfile_version = 5
 
+[[tools.java]]
+version = "temurin-17.0.21.1+2"
+backend = "core:java"
+specifiers = ["temurin-17"]
+
+[tools.java."platforms.linux-arm64"]
+checksum = "sha256:1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58"
+url = "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz"
+
+[tools.java."platforms.linux-x64"]
+checksum = "sha256:0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+url = "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz"
+
+[tools.java."platforms.macos-arm64"]
+checksum = "sha256:2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109"
+url = "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz"
+
 [[tools.node]]
 version = "26.15.1"
 backend = "core:node"
