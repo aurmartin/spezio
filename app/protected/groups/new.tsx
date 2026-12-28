@@ -1,6 +1,6 @@
 import { FormScrollView } from "@/components/form-scroll-view";
 import { Button } from "@/components/button";
-import { CurrencyPicker } from "@/components/currency-picker";
+import { CurrencyInput } from "@/components/currency-input";
 import { Label } from "@/components/label";
 import { ListGroup } from "@/components/list-group";
 import { Screen } from "@/components/screen";
@@ -9,14 +9,14 @@ import { TextInput } from "@/components/text-input";
 import { HeaderActions } from "@/components/header-actions";
 import { getDeviceCurrency } from "@/lib/currency";
 import { DisplayableError } from "@/lib/displayable-error";
-import type { Currency } from "@/lib/currency-codes";
+import { Money } from "@/lib/money";
 import { useAddGroup } from "@/lib/groups";
 import { useColors } from "@/lib/theme";
 import { Ionicons } from "@expo/vector-icons";
-import { Stack, useRouter } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, View } from "react-native";
+import { Alert, Keyboard, View } from "react-native";
 
 const GroupForm = () => {
   const router = useRouter();
@@ -24,15 +24,17 @@ const GroupForm = () => {
   const { t } = useTranslation();
   const colors = useColors();
 
+  const params = useLocalSearchParams<{ currency?: string }>();
+  const currency = params.currency && Money.isCurrency(params.currency) ? params.currency : getDeviceCurrency();
+
   const [name, setName] = React.useState("");
-  const [currency, setCurrency] = React.useState<Currency>(getDeviceCurrency);
   const [members, setMembers] = React.useState<string[]>([""]);
 
   const handleSubmit = async () => {
     try {
       await addGroup({ name, currency, members });
 
-      router.navigate("/");
+      router.dismissTo("/protected");
     } catch (error) {
       if (error instanceof DisplayableError) {
         Alert.alert(error.title, error.message);
@@ -44,6 +46,12 @@ const GroupForm = () => {
         Alert.alert(t("common.error"), errorMessage);
       }
     }
+  };
+
+  const openCurrencyScreen = () => {
+    // Otherwise iOS focuses the input again on the way back and scrolls the chosen currency out of view.
+    Keyboard.dismiss();
+    router.navigate({ pathname: "/protected/groups/currency", params: { currency } });
   };
 
   const addMember = () => {
@@ -67,7 +75,7 @@ const GroupForm = () => {
         <TextInput value={name} onChangeText={setName} placeholder={t("common.name")} />
 
         <View style={{ marginTop: 8 }}>
-          <CurrencyPicker value={currency} onChange={setCurrency} />
+          <CurrencyInput value={currency} onPress={openCurrencyScreen} />
           <Text type="bodySmall" style={{ marginTop: 4, marginHorizontal: 16, color: colors.secondaryLabel }}>
             {t("newGroup.currencyHint")}
           </Text>

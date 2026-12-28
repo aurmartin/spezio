@@ -53,6 +53,11 @@
     "title": "Créer un groupe",
     "currencyHint": "Elle ne pourra plus être changée."
   },
+  "currencyPicker": {
+    "title": "Choisir une devise",
+    "search": "Rechercher un code (EUR, USD…)",
+    "empty": "Aucune devise trouvée."
+  },
   "group": {
     "share": "Partager",
     "settings": "Paramètres du groupe",

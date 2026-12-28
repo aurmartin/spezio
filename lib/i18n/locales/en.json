@@ -53,6 +53,11 @@
     "title": "Create a group",
     "currencyHint": "It can't be changed later."
   },
+  "currencyPicker": {
+    "title": "Choose a currency",
+    "search": "Search for a code (EUR, USD…)",
+    "empty": "No currency found."
+  },
   "group": {
     "share": "Share",
     "settings": "Group settings",
