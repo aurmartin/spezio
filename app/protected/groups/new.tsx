@@ -1,3 +1,4 @@
+import { FormScrollView } from "@/components/form-scroll-view";
 import { Button } from "@/components/button";
 import { CurrencyPicker } from "@/components/currency-picker";
 import { Label } from "@/components/label";
@@ -15,7 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Stack, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, ScrollView, View } from "react-native";
+import { Alert, View } from "react-native";
 
 const GroupForm = () => {
   const router = useRouter();
@@ -62,12 +63,7 @@ const GroupForm = () => {
     <Screen>
       <Stack.Title>{t("newGroup.title")}</Stack.Title>
       <HeaderActions actions={[{ label: t("common.save"), icon: "save", onPress: handleSubmit }]} />
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-      >
+      <FormScrollView bottomOffset={80}>
         <TextInput value={name} onChangeText={setName} placeholder={t("common.name")} />
 
         <View style={{ marginTop: 8 }}>
@@ -104,7 +100,7 @@ const GroupForm = () => {
         <Button onPress={addMember} type="secondary" style={{ marginTop: 8 }}>
           {t("common.addMember")}
         </Button>
-      </ScrollView>
+      </FormScrollView>
     </Screen>
   );
 };

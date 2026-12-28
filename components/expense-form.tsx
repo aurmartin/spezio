@@ -1,3 +1,4 @@
+import { FormScrollView } from "@/components/form-scroll-view";
 import { alertInForeground } from "@/components/alert-in-foreground";
 import { Button } from "@/components/button";
 import { AmountInput } from "@/components/amount-input";
@@ -18,7 +19,7 @@ import * as Sentry from "@sentry/react-native";
 import { Stack } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import type { TextInputInstance } from "react-native";
 import { ChipList } from "./chip-list";
 import { useSnackBar } from "./snack-bar";
@@ -262,13 +263,8 @@ const ExpenseForm = (props: {
       {headerTitle}
       <HeaderActions actions={headerActions} />
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-      >
-        <View style={{ flex: 1, gap: 16 }}>
+      <FormScrollView>
+        <View style={{ gap: 16 }}>
           <AmountInput
             ref={amountInputRef}
             accessibilityLabel={t("expense.amountLabel")}
@@ -312,7 +308,7 @@ const ExpenseForm = (props: {
             <SplitInput value={split} onChange={setSplit} onTypeChange={handleTypeChange} />
           </View>
         </View>
-      </ScrollView>
+      </FormScrollView>
     </>
   );
 };

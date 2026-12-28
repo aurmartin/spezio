@@ -17,6 +17,7 @@ import { openDatabaseSync } from "expo-sqlite";
 import { StatusBar } from "expo-status-bar";
 import React from "react";
 import { Platform, View, useColorScheme } from "react-native";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 
 if (Env.APP_ENV !== "development") {
@@ -72,19 +73,21 @@ export default function RootLayout() {
 
   return (
     <Sentry.ErrorBoundary fallback={ErrorBoundary}>
-      <ActionSheetProvider>
-        <SnackBarProvider>
-          <SystemProvider system={system}>
-            <ThemeProvider value={navigationTheme}>
-              <StatusBar style="auto" />
+      <KeyboardProvider>
+        <ActionSheetProvider>
+          <SnackBarProvider>
+            <SystemProvider system={system}>
+              <ThemeProvider value={navigationTheme}>
+                <StatusBar style="auto" />
 
-              <Stack screenOptions={{ headerShown: false, animation: "none" }} />
+                <Stack screenOptions={{ headerShown: false, animation: "none" }} />
 
-              {Platform.OS === "web" ? <DevUi /> : null}
-            </ThemeProvider>
-          </SystemProvider>
-        </SnackBarProvider>
-      </ActionSheetProvider>
+                {Platform.OS === "web" ? <DevUi /> : null}
+              </ThemeProvider>
+            </SystemProvider>
+          </SnackBarProvider>
+        </ActionSheetProvider>
+      </KeyboardProvider>
     </Sentry.ErrorBoundary>
   );
 }

@@ -1,3 +1,4 @@
+import { FormScrollView } from "@/components/form-scroll-view";
 import { DismissTo } from "@/components/dismiss-to";
 import { Button } from "@/components/button";
 import { confirm } from "@/components/confirm";
@@ -18,7 +19,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, ScrollView, View } from "react-native";
+import { Alert, View } from "react-native";
 
 function GroupSettingsForm({ group }: { group: Group }) {
   const system = useSystem();
@@ -119,12 +120,7 @@ function GroupSettingsForm({ group }: { group: Group }) {
       <Stack.Title>{t("groupSettings.title")}</Stack.Title>
       <HeaderActions actions={[{ label: t("common.save"), icon: "save", onPress: handleSave }]} />
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-      >
+      <FormScrollView bottomOffset={128}>
         <Label>{t("common.name")}</Label>
         <TextInput
           value={name}
@@ -187,7 +183,7 @@ function GroupSettingsForm({ group }: { group: Group }) {
             {t("groupSettings.delete")}
           </Button>
         </View>
-      </ScrollView>
+      </FormScrollView>
     </Screen>
   );
 }

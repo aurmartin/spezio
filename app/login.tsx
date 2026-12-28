@@ -1,3 +1,4 @@
+import { FormScrollView } from "@/components/form-scroll-view";
 import { Button } from "@/components/button";
 import { LoadingScreen } from "@/components/loading-screen";
 import { allEdges, Screen } from "@/components/screen";
@@ -9,7 +10,7 @@ import { useColors } from "@/lib/theme";
 import { useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { isAuthApiError, isAuthRetryableFetchError } from "@supabase/supabase-js";
 
 type PromiseState = {
@@ -100,13 +101,7 @@ export default function LoginScreen() {
 
   return (
     <Screen edges={allEdges}>
-      <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-      >
+      <FormScrollView contentContainerStyle={styles.container}>
         <Text type="displayLarge" style={{ textAlign: "center", marginBottom: 32, marginTop: 32 }}>
           {t("login.welcome")}
         </Text>
@@ -136,7 +131,7 @@ export default function LoginScreen() {
         <Button onPress={signInWithEmail} accessibilityLabel={t("login.submitLabel")}>
           {t("login.submit")}
         </Button>
-      </ScrollView>
+      </FormScrollView>
     </Screen>
   );
 }
