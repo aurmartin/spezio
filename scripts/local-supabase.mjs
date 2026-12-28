@@ -1,25 +1,97 @@
 #!/usr/bin/env node
 // Signs in to the local Supabase stack (`npm run db:start`) without any email.
 //
-//   node scripts/local-supabase.mjs login [email] [simulator]
+//   node scripts/local-supabase.mjs login [email] [device]
 //
 // Creates the user if needed, signs in with a magic link token and opens the
-// app's redirect screen with the session in an iOS simulator. With several
-// simulators booted, pass the simulator name or UDID.
+// app's redirect screen with the session in an iOS simulator or an Android
+// emulator. With several of them running, pass the simulator name or UDID, or
+// the Android serial.
 import { createClient } from "@supabase/supabase-js";
 import { execFileSync } from "node:child_process";
 
 const DEFAULT_EMAIL = "dev@spezio.local";
 const REDIRECT_URL = "spezio-dev://redirect";
+const ANDROID_PACKAGE = "com.aurmartin.spezio.dev";
+
+const run = (command, args) => execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+
+const listAndroidDevices = () => {
+  let output;
+
+  try {
+    output = run("adb", ["devices"]);
+  } catch {
+    return [];
+  }
+
+  return output
+    .split("\n")
+    .map((line) => line.trim().split("\t"))
+    .filter(([, state]) => state === "device")
+    .map(([serial]) => ({ platform: "android", id: serial, name: serial }));
+};
+
+const listSimulators = () => {
+  let output;
+
+  try {
+    output = run("xcrun", ["simctl", "list", "devices", "booted", "--json"]);
+  } catch {
+    return [];
+  }
+
+  return Object.values(JSON.parse(output).devices)
+    .flat()
+    .map(({ udid, name }) => ({ platform: "ios", id: udid, name }));
+};
+
+const findDevice = (requested) => {
+  const devices = [...listSimulators(), ...listAndroidDevices()];
+  const matches = requested ? devices.filter(({ id, name }) => id === requested || name === requested) : devices;
+
+  if (matches.length === 1) {
+    return matches[0];
+  }
+
+  if (devices.length === 0) {
+    console.error("No iOS simulator or Android device is running.");
+  } else {
+    console.error(
+      matches.length === 0
+        ? `"${requested}" is not running. Pass one of these devices:`
+        : "Several devices match. Pass one of them: npm run db:login -- <email> <device>",
+    );
+    for (const { platform, id, name } of matches.length === 0 ? devices : matches) {
+      console.error(`  ${platform}: ${id === name ? id : `${name} (${id})`}`);
+    }
+  }
+  process.exit(1);
+};
+
+const openUrl = ({ platform, id }, url) => {
+  if (platform === "ios") {
+    run("xcrun", ["simctl", "openurl", id, url]);
+    return;
+  }
+
+  // The device's shell parses the command again: without the quotes, it would cut the URL at the "&".
+  const output = run("adb", [
+    "-s",
+    id,
+    "shell",
+    `am start -W -a android.intent.action.VIEW -d '${url}' ${ANDROID_PACKAGE} 2>&1`,
+  ]);
+  if (output.includes("Error")) {
+    throw new Error("The app did not open");
+  }
+};
 
 const readStatus = () => {
   let output;
 
   try {
-    output = execFileSync("supabase", ["status", "-o", "json"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    output = run("supabase", ["status", "-o", "json"]);
   } catch {
     console.error("Local Supabase is not running. Start it with: npm run db:start");
     process.exit(1);
@@ -38,7 +110,8 @@ const readStatus = () => {
   return { url, anonKey, serviceRoleKey };
 };
 
-const login = async (email = DEFAULT_EMAIL, simulator = "booted") => {
+const login = async (email = DEFAULT_EMAIL, requestedDevice) => {
+  const device = findDevice(requestedDevice);
   const { url, anonKey, serviceRoleKey } = readStatus();
   const options = { auth: { persistSession: false, autoRefreshToken: false } };
   const admin = createClient(url, serviceRoleKey, options);
@@ -73,12 +146,10 @@ const login = async (email = DEFAULT_EMAIL, simulator = "booted") => {
   const redirect = `${REDIRECT_URL}#access_token=${access_token}&refresh_token=${refresh_token}`;
 
   try {
-    execFileSync("xcrun", ["simctl", "openurl", simulator, redirect], {
-      stdio: "ignore",
-    });
-    console.log(`Signed in as ${email} in ${simulator}.`);
+    openUrl(device, redirect);
+    console.log(`Signed in as ${email} on ${device.name}.`);
   } catch {
-    console.error(`Could not open the app in the "${simulator}" simulator.`);
+    console.error(`Could not open the app on ${device.name}. Is the development build installed?`);
     process.exit(1);
   }
 };
@@ -86,7 +157,7 @@ const login = async (email = DEFAULT_EMAIL, simulator = "booted") => {
 const [command, ...args] = process.argv.slice(2);
 
 if (command !== "login") {
-  console.error("Usage: node scripts/local-supabase.mjs login [email] [simulator]");
+  console.error("Usage: node scripts/local-supabase.mjs login [email] [device]");
   process.exit(1);
 }
 

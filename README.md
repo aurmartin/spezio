@@ -45,11 +45,12 @@ In development the app talks to a local Supabase stack: `.env.development` point
 
 ```bash
 npm run db:start     # start the local stack and apply the migrations
-npm run ios          # build and run the app as usual
-npm run db:login     # sign in as dev@spezio.local in the booted iOS simulator
+npm run ios          # build and run the app as usual, or: npm run android
+npm run db:login     # sign in as dev@spezio.local in the running simulator or emulator
 ```
 
-- `npm run db:login -- [email] [simulator]` creates the user if needed, signs in with a magic link token through the admin API and opens the app with that session, so no email is sent. Pass a simulator name or UDID when several are booted. Signing in from the app's login screen does not work locally: auth emails go through the hosted SMTP settings in `supabase/config.toml`.
+- `npm run db:login -- [email] [device]` creates the user if needed, signs in with a magic link token through the admin API and opens the app with that session, so no email is sent. With several devices running, pass a simulator name or UDID, or an Android serial (see `adb devices`). Signing in from the app's login screen does not work locally: auth emails go through the hosted SMTP settings in `supabase/config.toml`.
+- The Android emulator reaches the Mac through `10.0.2.2`: in development, the app replaces `127.0.0.1` with it in its URLs. It does not work on a physical Android device.
 - `npm run db:offline` / `npm run db:online` stop and restart the local API gateway, which cuts every simulator off the backend at once. Local writes stay in the sync queue and are sent once the backend is back.
 - `npm run db:reset` recreates the local database from the migrations. `npm run db:stop` stops the stack.
 - Receipt scanning goes through `SERVER_URL`, which checks sessions against the hosted project, so it does not work with a local session.
