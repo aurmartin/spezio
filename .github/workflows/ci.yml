@@ -88,6 +88,9 @@ jobs:
       - name: 🏃‍♂️ Run TypeScript Commit
         run: npx tsc --noemit
 
+      - name: 🏃‍♂️ Type Check Server
+        run: npm ci --prefix server && npm run typecheck --prefix server
+
   lint:
     name: Lint (eslint, prettier)
     runs-on: ubuntu-latest

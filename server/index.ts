@@ -5,6 +5,8 @@ import { GoogleGenAI, Type, type Schema } from "@google/genai";
 import { invitationPage } from "./invitation-page.js";
 import { privacyPage } from "./privacy-page.js";
 import { takeScan } from "./scan-limit.js";
+import { ASSETS_DIR, homePage } from "./site/home-page.js";
+import type { Language } from "./site/texts.js";
 
 const bind_ip = process.env.SERVER_BIND_IP;
 if (!bind_ip) throw new Error("SERVER_BIND_IP is not set");
@@ -127,6 +129,18 @@ const createInvitationPageHandler = (
     );
   };
 };
+
+const createHomePageHandler = (language: Language): RequestHandler => {
+  const html = homePage({ language, iosInstallUrl: process.env.IOS_INSTALL_URL });
+
+  return (_req, res) => {
+    res.set("Cache-Control", "no-cache").send(html);
+  };
+};
+
+app.get("/", createHomePageHandler("en"));
+app.get("/fr/", createHomePageHandler("fr"));
+app.use("/assets", express.static(ASSETS_DIR, { index: false, immutable: true, maxAge: "1y" }));
 
 app.get("/dev/groups/:groupId/import", createInvitationPageHandler("spezio-dev"));
 app.get("/preview/groups/:groupId/import", createInvitationPageHandler("spezio-preview"));

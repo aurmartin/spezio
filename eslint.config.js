@@ -64,6 +64,7 @@ module.exports = defineConfig([
       "android/**/*",
       "ios/**/*",
       "server/**/*",
+      "prototype/**/*",
       "coverage/**/*",
     ],
   },
