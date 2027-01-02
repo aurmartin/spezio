@@ -7,9 +7,9 @@
     "strict": true,
     "skipLibCheck": true,
     "outDir": "dist",
-    "rootDir": ".",
+    "rootDir": "src",
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "include": ["*.ts", "site"]
+  "include": ["src"]
 }

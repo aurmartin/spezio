@@ -13,8 +13,8 @@ FROM base AS build
 
 RUN npm ci
 
-COPY tsconfig.json *.ts ./
-COPY site ./site
+COPY tsconfig.json ./
+COPY src ./src
 
 RUN npm run build
 
@@ -25,6 +25,6 @@ ENV NODE_ENV=production
 RUN npm ci --omit=dev
 
 COPY --from=build /app/dist ./dist
-COPY site/public ./site/public
+COPY public ./public
 
 CMD ["node", "dist/index.js"]

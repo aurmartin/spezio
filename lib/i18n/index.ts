@@ -2,6 +2,7 @@
 import "intl-pluralrules";
 
 import { DEFAULT_LOCALE, SUPPORTED_LANGUAGES, getSupportedLocale } from "@/lib/locale";
+import type { Language } from "@/lib/locale";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { AppState } from "react-native";
@@ -9,7 +10,7 @@ import en from "./locales/en.json";
 import fr from "./locales/fr.json";
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: en }, fr: { translation: fr } },
+  resources: { en: { translation: en }, fr: { translation: fr } } satisfies Record<Language, object>,
   lng: getSupportedLocale().languageCode,
   fallbackLng: DEFAULT_LOCALE.languageCode,
   supportedLngs: SUPPORTED_LANGUAGES,

@@ -1,11 +1,13 @@
 import { getLocales } from "expo-localization";
 import type { Locale } from "expo-localization";
 
-const SUPPORTED_LANGUAGES = ["en", "fr"];
+const SUPPORTED_LANGUAGES = ["en", "fr"] as const;
+
+type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 type SupportedLocale = {
   languageTag: string;
-  languageCode: string;
+  languageCode: Language;
 };
 
 const DEFAULT_LOCALE: SupportedLocale = { languageTag: "en-US", languageCode: "en" };
@@ -14,8 +16,10 @@ const getDeviceLocale = (): Locale => getLocales()[0];
 
 const getSupportedLocale = (): SupportedLocale => {
   for (const { languageTag, languageCode } of getLocales()) {
-    if (languageCode !== null && SUPPORTED_LANGUAGES.includes(languageCode)) {
-      return { languageTag, languageCode };
+    const language = SUPPORTED_LANGUAGES.find((supported) => supported === languageCode);
+
+    if (language) {
+      return { languageTag, languageCode: language };
     }
   }
 
@@ -34,5 +38,6 @@ export {
   getDecimalSeparator,
   getDeviceLocale,
   getSupportedLocale,
+  type Language,
   type SupportedLocale,
 };

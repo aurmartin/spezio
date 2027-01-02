@@ -1,4 +1,5 @@
-import type { Language, Translations } from "./texts.js";
+import type { Language } from "../language.js";
+import type { Translations } from "./texts.js";
 
 type Member = "Emma" | "Jack";
 

@@ -1,17 +1,16 @@
+import type { Language } from "../language.js";
+
 const en = {
-  path: "/",
-  title: "Spezio: split expenses, even offline",
+  title: "Spezio: free app to split expenses with friends",
   description:
-    "Spezio keeps your group's expenses on your phone and syncs them with everyone in real time. Open source, no ads, no tracking.",
-  otherLanguage: "Français",
+    "Split the expenses of a trip, a shared home or a weekend with friends, even offline. Open source, no ads, no tracking.",
   hero: {
     title: "Split expenses.",
     marked: "Even offline.",
     promises: ["Open source", "No ads", "No tracking"],
-    text: "Spezio keeps your group's expenses on your phone, then syncs them with everyone in real time.",
+    text: "Spezio is a free app to share expenses on a trip, with roommates or with friends.",
     install: "Download on the App Store",
     soon: "Coming soon to the App Store",
-    source: "See the code",
     groupAlt: "A group in Spezio: you are owed €269.17, followed by the list of expenses",
     receiptAlt: "A scanned receipt in Spezio, each item assigned to the people who share it",
   },
@@ -77,31 +76,22 @@ const en = {
     title: "Check for yourself",
     text: "The code of the app and its server is public, under the MPL 2.0 license. Read it, question it, improve it.",
     repository: "Spezio on GitHub",
-    syncEngine: "Read the sync engine",
-  },
-  footer: {
-    site: "This site uses no cookies and no analytics.",
-    privacy: "Privacy",
-    license: "License",
   },
 };
 
 export type Translations = typeof en;
 
 const fr: Translations = {
-  path: "/fr/",
-  title: "Spezio : partagez vos dépenses, même hors ligne",
+  title: "Spezio : l'app gratuite pour partager vos dépenses",
   description:
-    "Spezio garde les dépenses du groupe sur votre téléphone et les synchronise avec tout le monde en temps réel. Open source, sans pub, sans traceur.",
-  otherLanguage: "English",
+    "Partagez les dépenses d'un voyage, d'une colocation ou d'un week-end entre amis, même hors ligne. Open source, sans pub, sans traceur.",
   hero: {
     title: "Partagez vos dépenses.",
     marked: "Même hors ligne.",
     promises: ["Open source", "Sans pub", "Sans traceur"],
-    text: "Spezio garde les dépenses du groupe sur votre téléphone, puis les synchronise avec tout le monde en temps réel.",
+    text: "Spezio est une app gratuite pour partager les dépenses en voyage, en colocation ou entre amis.",
     install: "Télécharger sur l'App Store",
     soon: "Bientôt sur l'App Store",
-    source: "Voir le code",
     groupAlt: "Un groupe dans Spezio : on vous doit 269,17 €, suivi de la liste des dépenses",
     receiptAlt: "Un ticket scanné dans Spezio, chaque article attribué aux personnes qui le partagent",
   },
@@ -154,7 +144,7 @@ const fr: Translations = {
     balance: {
       title: "Voyez qui doit quoi",
       text: "Partagez à parts égales, en pourcentage ou par montant. Spezio calcule les remboursements, et vous les marquez comme réglés.",
-      alt: "La balance d'un groupe dans Spezio et les remboursements qui la règlent",
+      alt: "Les soldes d'un groupe dans Spezio et les remboursements qui les règlent",
     },
   },
   privacy: {
@@ -167,15 +157,7 @@ const fr: Translations = {
     title: "Vérifiez par vous-même",
     text: "Le code de l'app et de son serveur est public, sous licence MPL 2.0. Lisez-le, questionnez-le, améliorez-le.",
     repository: "Spezio sur GitHub",
-    syncEngine: "Lire le moteur de synchro",
-  },
-  footer: {
-    site: "Ce site n'utilise ni cookies ni mesure d'audience.",
-    privacy: "Confidentialité",
-    license: "Licence",
   },
 };
 
-export const translations = { en, fr };
-
-export type Language = keyof typeof translations;
+export const translations: Record<Language, Translations> = { en, fr };

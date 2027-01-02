@@ -6,6 +6,7 @@
   --muted: #57544e;
   --gutter: clamp(20px, 5vw, 48px);
   --section: clamp(80px, 11vw, 144px);
+  --overhang: 300px;
 }
 
 *,
@@ -20,6 +21,10 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   overflow-x: clip;
   background: var(--cream);
@@ -82,6 +87,10 @@ mark {
   color: var(--ink);
 }
 
+main {
+  flex: 1;
+}
+
 img {
   display: block;
   height: auto;
@@ -112,42 +121,29 @@ a {
   padding: 10px 22px;
   border: 2px solid var(--ink);
   border-radius: 12px;
-  background: transparent;
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
   font: inherit;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  transition: background-color 0.15s;
 }
 
-.button:hover,
-.button.filled {
-  background: var(--ink);
-  color: var(--cream);
-}
-
-.button.filled:hover {
+.button:hover {
   background: color-mix(in srgb, var(--ink) 82%, var(--cream));
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 16px;
   margin-top: 32px;
 }
 
 .hero {
-  --overhang: 300px;
   position: relative;
-  margin-bottom: var(--overhang);
   overflow-x: clip;
   background: var(--lime);
 }
@@ -218,6 +214,29 @@ a {
   color: var(--lime);
 }
 
+.hero .compact {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.hero .note {
+  margin-block: 12px clamp(32px, 5vw, 56px);
+  font-size: 0.9375rem;
+}
+
+.hero .open .button {
+  width: min(100%, 400px);
+  min-height: 72px;
+  border-radius: 16px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero .open + .note {
+  margin-top: 24px;
+  font-size: 1rem;
+}
+
 .hero .promises {
   display: flex;
   flex-wrap: wrap;
@@ -241,10 +260,6 @@ a {
   max-width: 32em;
   margin: 24px auto 0;
   font-size: 1.1875rem;
-}
-
-.hero .actions {
-  column-gap: 24px;
 }
 
 .hero .phones {
@@ -281,6 +296,7 @@ a {
 
 .sync {
   container-type: inline-size;
+  margin-top: var(--overhang);
   padding-top: var(--section);
 }
 
@@ -534,6 +550,58 @@ a {
   margin: 20px auto 0;
 }
 
+.policy {
+  max-width: calc(680px + 2 * var(--gutter));
+  padding-block: clamp(72px, 9vw, 104px) var(--section);
+}
+
+.policy h2 {
+  margin-top: 56px;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+.policy p + p,
+.policy ul + p,
+.policy h2 + * {
+  margin-top: 16px;
+}
+
+.policy ul {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.policy li + li {
+  margin-top: 8px;
+}
+
+.install {
+  max-width: calc(480px + 2 * var(--gutter));
+  padding-block: clamp(64px, 8vw, 96px) 48px;
+  text-align: center;
+}
+
+.install section {
+  display: grid;
+  gap: 12px;
+  padding: 32px clamp(20px, 5vw, 32px);
+  border-radius: 28px;
+  background: #fff;
+}
+
+.install h2 {
+  font-size: 1.5rem;
+}
+
+.install p {
+  margin-bottom: 12px;
+}
+
+.install .button:not(:hover) {
+  background: transparent;
+  color: var(--ink);
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -549,7 +617,7 @@ footer nav {
 }
 
 @media (max-width: 860px) {
-  .hero {
+  :root {
     --overhang: 180px;
   }
 

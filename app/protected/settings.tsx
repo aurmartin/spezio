@@ -4,7 +4,8 @@ import { LoadingScreen } from "@/components/loading-screen";
 import { Screen } from "@/components/screen";
 import { useSnackBar } from "@/components/snack-bar";
 import { useSystem } from "@/components/system-provider";
-import { Env } from "@/lib/env";
+import { getSupportedLocale } from "@/lib/locale";
+import { getPrivacyUrl } from "@/lib/privacy-url";
 import { Stack, useRouter } from "expo-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -71,7 +72,7 @@ export default function SettingsScreen() {
       <Stack.Title>{t("settings.title")}</Stack.Title>
 
       <View style={{ gap: 8 }}>
-        <Button type="secondary" onPress={() => Linking.openURL(`${Env.SERVER_URL}/privacy`)}>
+        <Button type="secondary" onPress={() => Linking.openURL(getPrivacyUrl(getSupportedLocale().languageCode))}>
           {t("settings.privacy")}
         </Button>
         <Button type="primary" onPress={handleSignOut}>
